@@ -1,5 +1,3 @@
-## Installation
-
  #### Prerequisites
 + You have installed Ruby. Look for the required version in the file .ruby-version. You can use [rbenv](https://github.com/rbenv/rbenv) to pick a right version for this application.
 + You have installed [bundler](https://bundler.io/)
