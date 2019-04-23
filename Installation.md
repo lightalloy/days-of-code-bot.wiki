@@ -6,7 +6,7 @@
 
  #### Development Workflow
 
- 1) After cloning days-of-code, run ```bundle install``` to fetch its dependencies. 
+ 1) After cloning days-of-code, run `bundle install` to fetch its dependencies. 
 
  2) Create your own test bot (see instructions below).
 
