@@ -8,10 +8,11 @@
 
  2) Create your own test bot (see instructions below).
 
- 3) Create postgres database, e.g. name it telegram_bot (see example below)
+ 3) Create postgres databases for test and development environments, e.g. `telegram_bot_development` and `telegram_bot_test`
 
- 4) Set environment variables DATABASE_URL, BOT_TOKEN, CHAT_ID, DATE_START and DATE_END. If you use [rbenv](https://github.com/rbenv/rbenv) to manage Ruby versions, use [rbenv-vars](https://github.com/rbenv/rbenv-vars) to set the variables. Otherwise, you can edit .bash_profile, e.g.
-`echo 'export DATABASE_URL="postgresql://localhost/telegram_bot?pool=5"' >> ~/.bash_profile`. This will execute it and add the path: `source ~/.bash_profile`.
+ 4) Create `.env.development` and `.env.test` files in the app root. Set variables `DATABASE_URL`, `BOT_TOKEN`, `CHAT_ID`, `DATE_START` and `DATE_END` there. Use `.env.development.sample` file for reference. Remember to set a different `DATABASE_URL` for the test and development environments. E.g. `postgresql://postgres:password@localhost:5432/telegram_bot_development` and `postgresql://postgres:password@localhost:5432/telegram_bot_test`
+
+You can set environment variables `PROXY_SERVER` and `PROXY_PORT` if you use a proxy to connect to Telegram servers.
 
  5) To prevent problems with connection to Telegram API, before bot launch you need to start some preventing online restrictions tool.
 
@@ -39,12 +40,14 @@ https://api.telegram.org/botXXXXXXXXX:YYYYYYY-YYYYYYYYYYYYYYYYY_YY/getUpdates
 
  ```
 psql postgres
-create database telegram_bot;
+create database telegram_bot_development;
 ```
 There's also a need to run migrations:
 ```
 bundle exec rake db:migrate
 ```
+
+
 And optional seeds:
 ```
 bundle exec ruby db/seeds.rb
